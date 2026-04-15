@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convite Especial</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(160deg, #ff758c, #ff7eb3, #fad0c4);
+      overflow: hidden;
+      padding: 15px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      border-radius: 25px;
+      padding: 30px 20px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+      width: 100%;
+      max-width: 380px;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.6rem;
+      margin-bottom: 25px;
+      line-height: 1.4;
+    }
+
+    .buttons {
+      position: relative;
+      height: 160px;
+    }
+
+    button {
+      padding: 14px 20px;
+      font-size: 15px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      position: absolute;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      touch-action: manipulation;
+    }
+
+    #yes {
+      left: 15%;
+      bottom: 10px;
+      background: linear-gradient(45deg, #00c853, #69f0ae);
+      color: white;
+    }
+
+    #yes:active {
+      transform: scale(0.95);
+    }
+
+    #no {
+      right: 10%;
+      top: 10px;
+      background: linear-gradient(45deg, #ff1744, #ff8a80);
+      color: white;
+    }
+
+    .hidden { display: none; }
+
+    .result {
+      font-size: 1.4rem;
+      line-height: 1.5;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) scale(0.6); }
+      to { transform: translateY(-10vh) scale(1.3); }
+    }
+
+    /* Mobile otimizado */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      .card {
+        padding: 25px 18px;
+        border-radius: 20px;
+      }
+
+      .buttons {
+        height: 140px;
+      }
+
+      button {
+        font-size: 14px;
+        padding: 12px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="main">
+  <h1>Fernanda, você aceita sair comigo? 💕</h1>
+  <div class="buttons">
+    <button id="yes">Sim 💖</button>
+    <button id="no">Não 😢</button>
+  </div>
+</div>
+
+<div class="card hidden" id="result">
+  <div class="result">
+    Sabia que você ia dizer sim, Fernanda 💖<br><br>
+    Agora me preparei pra te fazer sorrir muito nesse encontro ✨
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById('no');
+  const yesBtn = document.getElementById('yes');
+  const main = document.getElementById('main');
+  const result = document.getElementById('result');
+
+  function moveButton() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  }
+
+  noBtn.addEventListener('touchstart', moveButton);
+  noBtn.addEventListener('mouseenter', moveButton);
+
+  yesBtn.addEventListener('click', () => {
+    main.classList.add('hidden');
+    result.classList.remove('hidden');
+    createHearts();
+  });
+
+  function createHearts() {
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 25 + 12) + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }, 250);
+  }
+</script>
+
+</body>
+</html>
